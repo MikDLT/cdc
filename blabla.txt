@@ -1,0 +1,27 @@
+curl -X POST http://localhost:8083/connectors \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "postgres-source-connector",
+    "config": {
+      "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+      "database.hostname": "postgres-source",
+      "database.port": "5432",
+      "database.user": "postgres",
+      "database.password": "postgres",
+      "database.dbname": "postgres",
+      "database.server.name": "postgres",
+      "plugin.name": "pgoutput",
+      "slot.name": "debezium_slot",
+      "publication.name": "debezium_pub",
+      "topic.prefix": "postgres",
+      "tombstones.on.delete": "false",
+      "key.converter.schemas.enable": "false",
+      "value.converter.schemas.enable": "false",
+      "include.schema.changes": "false"
+    }
+  }'
+
+
+
+docker compose up --build -d   
+docker compose down --volumes
